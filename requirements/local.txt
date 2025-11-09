@@ -1,0 +1,10 @@
+# Include base requirements
+-r base.txt
+
+# Development and debugging tools
+django-debug-toolbar>=4.2
+ipython>=8.12
+black>=23.0
+flake8>=6.0
+pytest>=7.4
+pytest-django>=4.5

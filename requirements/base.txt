@@ -1,0 +1,5 @@
+# Core Django requirements
+Django>=4.2,<5.0
+python-decouple>=3.8
+psycopg2-binary>=2.9
+pillow>=10.0
