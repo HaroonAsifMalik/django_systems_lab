@@ -94,3 +94,15 @@ CACHES = {
         'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
     }
 }
+
+# Django REST Framework settings for local development
+REST_FRAMEWORK = {
+    **REST_FRAMEWORK,
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.AllowAny',  # More permissive for development
+    ],
+    'DEFAULT_THROTTLE_RATES': {
+        'anon': '1000/hour',  # More lenient for development
+        'user': '10000/hour',
+    },
+}
