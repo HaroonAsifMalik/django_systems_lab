@@ -3,6 +3,7 @@ Production settings for Django project.
 """
 
 import os
+
 from .base import *
 
 # SECURITY WARNING: don't run with debug turned on in production!
@@ -14,7 +15,9 @@ SECRET_KEY = os.getenv('DJANGO_SECRET_KEY', SECRET_KEY)
 # Allowed hosts - required when DEBUG is False
 allowed_hosts_env = os.getenv('DJANGO_ALLOWED_HOSTS', '').strip()
 if allowed_hosts_env:
-    ALLOWED_HOSTS = [host.strip() for host in allowed_hosts_env.split(',') if host.strip()]
+    ALLOWED_HOSTS = [
+        host.strip() for host in allowed_hosts_env.split(',') if host.strip()
+    ]
 else:
     ALLOWED_HOSTS = []
 
@@ -45,10 +48,11 @@ if database_url:
 
 # Security settings for production
 if not DEBUG:
-    SECURE_SSL_REDIRECT = os.getenv('DJANGO_SECURE_SSL_REDIRECT', 'True').lower() == 'true'
+    SECURE_SSL_REDIRECT = (
+        os.getenv('DJANGO_SECURE_SSL_REDIRECT', 'True').lower() == 'true'
+    )
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
     SECURE_BROWSER_XSS_FILTER = True
     SECURE_CONTENT_TYPE_NOSNIFF = True
     X_FRAME_OPTIONS = 'DENY'
-

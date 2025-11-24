@@ -3,6 +3,7 @@ Local development settings for Django project.
 """
 
 import os
+
 from .base import *
 
 # SECURITY WARNING: don't run with debug turned on in production!
@@ -14,7 +15,9 @@ SECRET_KEY = os.getenv('DJANGO_SECRET_KEY', SECRET_KEY)
 # Allowed hosts for local development
 allowed_hosts_env = os.getenv('DJANGO_ALLOWED_HOSTS', '').strip()
 if allowed_hosts_env:
-    ALLOWED_HOSTS = [host.strip() for host in allowed_hosts_env.split(',') if host.strip()]
+    ALLOWED_HOSTS = [
+        host.strip() for host in allowed_hosts_env.split(',') if host.strip()
+    ]
 else:
     # Default to common local development hosts
     ALLOWED_HOSTS = ['localhost', '127.0.0.1', '0.0.0.0']
@@ -91,4 +94,3 @@ CACHES = {
         'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
     }
 }
-

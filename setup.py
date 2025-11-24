@@ -39,7 +39,9 @@ class DevelopCommand(CustomCommand):
 
     def run(self):
         """Exit with error message."""
-        print("Do not try to install django_systems_lab. Run `pip install -r requirements/base.txt` instead.")
+        print(
+            "Do not try to install django_systems_lab. Run `pip install -r requirements/base.txt` instead."
+        )
         sys.exit(1)
 
 
@@ -48,7 +50,9 @@ class LocalCommand(CustomCommand):
 
     def run(self):
         """Exit with error message."""
-        print("Do not try to install django_systems_lab. Run `pip install -r requirements/local.txt` instead.")
+        print(
+            "Do not try to install django_systems_lab. Run `pip install -r requirements/local.txt` instead."
+        )
         sys.exit(1)
 
 
@@ -69,13 +73,18 @@ class UpdateDependenciesCommand(CustomCommand):
     def get_dependencies(self):
         """Fetch outdated dependencies."""
         log.info("Fetching outdated dependencies...")
-        outdated_dependencies = json_loads(getoutput("pip list --outdated --format=json"))
+        outdated_dependencies = json_loads(
+            getoutput("pip list --outdated --format=json")
+        )
         outdated_dependencies = {
-            dep["name"]: [dep["version"], dep["latest_version"]] for dep in outdated_dependencies
+            dep["name"]: [dep["version"], dep["latest_version"]]
+            for dep in outdated_dependencies
         }
 
         log.info("Fetching dependencies home-page...")
-        for details in getoutput(f'pip show {" ".join(outdated_dependencies.keys())}').split("---"):
+        for details in getoutput(
+            f'pip show {" ".join(outdated_dependencies.keys())}'
+        ).split("---"):
             name = ""
             homepage = "missing homepage"
             for line in details.split("\n"):
@@ -127,7 +136,9 @@ class UpdateDependenciesCommand(CustomCommand):
             if output:
                 log.error(output)
 
-        log.info("Check each upgraded dependency release notes and delete the homepage link.")
+        log.info(
+            "Check each upgraded dependency release notes and delete the homepage link."
+        )
 
 
 def create_command(text: str, commands: List[List[str]]):
@@ -264,7 +275,9 @@ setup(
         ),
         format_imports_local=create_shell_command(
             "Auto-formats imports for modified files",
-            get_modified_files_applied_command("isort --settings-path ./pyproject.toml"),
+            get_modified_files_applied_command(
+                "isort --settings-path ./pyproject.toml"
+            ),
         ),
         verify_format_imports=create_command(
             "Verifies that imports are properly formatted",
@@ -320,4 +333,3 @@ setup(
         ),
     ),
 )
-
